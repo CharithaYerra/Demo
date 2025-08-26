@@ -1,0 +1,101 @@
+<div>
+   <div class="container mt-5">
+<h2 style="color: navy; text-align: center; font-family: Arial, sans-serif;background-color: rgb(118, 118, 229);border-radius: 15px;padding:20px">📋 Mini Task Manager</h2>
+
+<!-- The round brackets () mean listening to changes. -->
+ <!-- Angular also supports native HTML events like (input), (change), (keyup)
+
+In these cases:
+
+$event is the entire DOM Event object
+
+You must extract value manually -->
+<!-- Task Name -->
+
+
+<input 
+[ngStyle]="{ 'color': 'blue', 'font-size': '24px','margin-top':'25px',}"
+  [ngModel]="newTask"
+  (ngModelChange)="onTaskNameChange($event)"
+  (input)="onInputEvent($event)"
+  placeholder="Enter Task"
+  (blur)="onBlurEvent($event)">
+<hr>
+
+<!-- Priority Select -->
+<select 
+[ngStyle]="optionColor"
+  [ngModel]="priority"
+  (ngModelChange)="onPriorityChange($event)"
+  (input)="onInputEvent($event)">
+  <option>High</option>
+  <option>Medium</option>
+  <option>Low</option>
+</select>
+<hr>
+
+<!-- Checkbox Urgent -->
+<label [ngStyle]="{
+    'color': isUrgent ? 'white' : 'black',
+    'background-color': isUrgent ? 'green' : 'lightcoral',
+    'padding': '12px',
+    'font-weight': isUrgent ? 'bold' : 'normal'
+  }">
+  <input 
+  
+    type="checkbox"
+    [ngModel]="isUrgent"
+    (ngModelChange)="onUrgentChange($event)"
+    (input)="onInputEvent($event)">
+  Urgent
+</label>
+<hr>
+
+<!-- Radio Status -->
+ <div [ngStyle]="labelStyles">
+<label >
+  <input 
+    type="radio" 
+    name="status" 
+    [ngModel]="status"
+    [value]="true"
+    (ngModelChange)="onStatusChange($event)"
+    (input)="onInputEvent($event)"
+    (change)="onChangeEvent($event)">
+  Completed
+</label>
+<label>
+  <input 
+    type="radio" 
+    name="status" 
+    [ngModel]="status"
+    [value]="false"
+    (ngModelChange)="onStatusChange($event)"
+    (input)="onInputEvent($event)"
+    (change)="onChangeEvent($event)">
+    Pending
+</label>
+</div>
+<hr>
+
+<!-- Add Task Button -->
+<button (click)="addTask()" class="btn btn-info" [ngStyle]="buttonStyles"
+  (mouseover)="setHover()"
+  (mouseout)="setNormal()"
+  (click)="setClicked()">Add Task</button>
+
+<hr>
+<!-- Show Task List -->
+<h3
+[ngStyle]="getStyles()">Tasks List:</h3>
+<ul>
+  <li *ngFor="let t of tasks">
+    {{ t.title }} |
+    Priority: {{ t.priority }} |
+    Urgent: {{ t.urgent }} |
+    Status: {{ t.status ? 'Completed' : 'Pending' }}
+  </li>
+</ul>
+
+</div>
+</div>
