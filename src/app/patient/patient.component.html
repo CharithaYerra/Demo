@@ -1,0 +1,23 @@
+ <div class="card shadow-lg p-4">
+    <div class="card shadow-lg p-4">
+  
+    <h3 class="text-center mb-4">Patient Form</h3>
+
+
+
+<label class="form-label">
+  Name:
+  <input type="text" [(ngModel)]="patientName" placeholder="Enter name" class="form-control">
+</label>
+<br><br>
+
+<label class="form-label">
+  Age:
+  <input type="number" [(ngModel)]="patientAge" placeholder="Enter age" class="form-control">
+</label>
+<br><br>
+
+<button (click)="bookAppointment()"  class="btn btn-primary   btn-success w-100">Book Appointment</button>
+<button (click)="cancelForm()"  class="btn btn-danger btn-outline-secondary">Cancel</button>
+      </div>
+   </div> 

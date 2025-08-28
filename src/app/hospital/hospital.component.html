@@ -1,0 +1,21 @@
+<div class="container mt-5">
+<h2 class="text-center mb-4">Hospital Appointment System</h2>
+
+<!-- Child 1 -->
+<app-patient 
+  (appointmentBooked)="onAppointmentBooked($event)"
+  (formCancelled)="onFormCancelled($event)">
+</app-patient>
+
+<!-- Child 2 -->
+<app-doctor
+  (doctorSelected)="onDoctorSelected($event)"
+  (doctorDetailsViewed)="onDoctorDetailsViewed($event)">
+</app-doctor>
+
+<hr>
+<h3 class="text-center mb-4">Summary:</h3>
+<p *ngIf="patientInfo">Patient: {{ patientInfo.name }} ({{ patientInfo.age }})</p>
+<p>Doctor: {{ selectedDoctor }}</p>
+<p>Status: {{ status }}</p>
+      </div>

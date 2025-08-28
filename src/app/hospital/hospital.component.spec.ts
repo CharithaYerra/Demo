@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NgStyleComponent } from './ng-style.component';
+import { HospitalComponent } from './hospital.component';
 
-describe('NgStyleComponent', () => {
-  let component: NgStyleComponent;
-  let fixture: ComponentFixture<NgStyleComponent>;
+describe('HospitalComponent', () => {
+  let component: HospitalComponent;
+  let fixture: ComponentFixture<HospitalComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [NgStyleComponent]
+      declarations: [HospitalComponent]
     });
-    fixture = TestBed.createComponent(NgStyleComponent);
+    fixture = TestBed.createComponent(HospitalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

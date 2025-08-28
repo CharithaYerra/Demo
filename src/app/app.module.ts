@@ -4,14 +4,20 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 
 import { FormsModule } from '@angular/forms';
-import { NgStyleComponent } from './ng-style/ng-style.component';
+
 import { DemoComponent } from './demo/demo.component';
+import { HospitalComponent } from './hospital/hospital.component';
+import { PatientComponent } from './patient/patient.component';
+import { DoctorComponent } from './doctor/doctor.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    NgStyleComponent,
-    DemoComponent
+  
+    DemoComponent,
+    HospitalComponent,
+    PatientComponent,
+    DoctorComponent
   ],
   imports: [
     BrowserModule, FormsModule
